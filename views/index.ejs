@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Notes App</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 500px;
+            height: 250px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Poetry Notebook</h1>
+
+<form method="POST" action="/save">
+
+    <input
+            type="text"
+            name="filename"
+            placeholder="filename.txt"
+            required
+    >
+
+    <br><br>
+
+    <textarea
+            name="content"
+            placeholder="Write something..."
+            required
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Save Note
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Saved Notes</h2>
+
+<ul>
+
+    <% files.forEach(file => { %>
+
+        <li>
+            <a href="/notes/<%= file %>">
+                <%= file %>
+            </a>
+        </li>
+
+    <% }) %>
+
+</ul>
+
+</body>
+
+</html>
